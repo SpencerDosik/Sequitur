@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-source-serif: "Source Serif 4", Georgia, serif;
+  --font-jetbrains-mono: "JetBrains Mono", "Courier New", monospace;
+  --font-inter: "Inter", system-ui, sans-serif;
+}
+
+html {
+  background-color: #F4F1EA;
+  color: #1A1612;
+}
+
+body {
+  font-family: var(--font-inter);
+  background-color: #F4F1EA;
+  color: #1A1612;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #EBE6DB;
+}
+::-webkit-scrollbar-thumb {
+  background: #6B6258;
+  border-radius: 3px;
+}
+
+/* Selection */
+::selection {
+  background: rgba(122, 31, 31, 0.15);
+}
+
+/* Input base */
+input[type="text"] {
+  outline: none;
+}
+
+/* Dotted texture for line column */
+.line-texture {
+  background-image: radial-gradient(circle, rgba(26, 22, 18, 0.02) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Serif italic v. */
+.case-v {
+  font-style: italic;
+  font-family: var(--font-source-serif);
+}
+
+/* Hairline divider */
+.hairline {
+  border-color: rgba(26, 22, 18, 0.08);
+}
+
+/* Oxblood underline focus */
+.input-oxblood-focus:focus {
+  border-bottom: 2px solid #7A1F1F;
+  border-bottom-style: solid;
+}
+
+/* Treatment chip abrogated strikethrough */
+.treatment-abrogated-chip {
+  position: relative;
+}
+.treatment-abrogated-chip::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(-8deg);
+  opacity: 0.7;
+}
+
+/* Streaming text animation */
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.streaming-cursor::after {
+  content: "▊";
+  display: inline;
+  font-size: 0.85em;
+  animation: cursorBlink 0.7s infinite;
+  color: #7A1F1F;
+}
+
+/* Pivot pulse */
+@keyframes pivotPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(122, 31, 31, 0.0); }
+  50% { box-shadow: 0 0 0 4px rgba(122, 31, 31, 0.12); }
+}
+.pivot-pulse {
+  animation: pivotPulse 2.5s ease-in-out infinite;
+}
